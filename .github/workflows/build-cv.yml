@@ -1,0 +1,32 @@
+name: Build and Release CV
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Compile LaTeX document
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: main.tex
+
+      - name: Rename PDF
+        run: mv main.pdf cv.pdf
+
+      - name: Create Release with PDF
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: latest
+          name: Latest CV
+          files: cv.pdf
+          prerelease: false
